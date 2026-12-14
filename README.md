@@ -22,7 +22,7 @@ These are intended responsibilities. Integrations and automated handoffs must be
 
 Notion is the primary documentation hub:
 - **Studio OS teamspace:** system architecture, infrastructure, agents, integrations, policies, and operations.
-- **Markus H.W's teamspace:** documentation for individual projects, including Mama Bear, apps, and automations.
+- **Project teamspace:** documentation for individual projects, maintained separately from Studio OS system documentation.
 
 GitHub complements Notion with source code and version-controlled developer documentation such as README files, AGENTS.md, setup guides, API references, and implementation details. Link related documents rather than maintaining competing copies.
 

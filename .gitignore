@@ -1,3 +1,7 @@
+# Local Studio OS registry and configuration (ignore does not remove files
+# already tracked, prevent copying, or control access outside Git).
+.studioos/
+
 # Environment files and secrets
 .env
 .env.*

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "fictional-project-001",
+      "name": "Example Project",
+      "repository_url": null,
+      "documentation_url": null,
+      "local_workspace_path": null,
+      "status": "active"
+    }
+  ]
+}
