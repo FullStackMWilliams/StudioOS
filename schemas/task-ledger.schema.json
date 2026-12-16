@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio-os.example/schemas/task-ledger.schema.json",
+  "title": "Studio OS local task ledger record",
+  "description": "One provider-neutral task record. Store as one JSON object per line in a user-local ledger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "milestone",
+    "title",
+    "status",
+    "owner",
+    "context_refs",
+    "completed_work",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "milestone": {"type": "string", "minLength": 1, "maxLength": 200},
+    "title": {"type": "string", "minLength": 1, "maxLength": 300},
+    "status": {"enum": ["proposed", "in_progress", "blocked", "ready_for_review", "approved", "complete"]},
+    "owner": {"type": "string", "minLength": 1, "maxLength": 120},
+    "context_refs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500},
+      "uniqueItems": true
+    },
+    "completed_work": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 1000}
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 1000}
+    },
+    "files_in_scope": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500},
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/check"}
+    },
+    "review_status": {"enum": ["not_required", "pending", "passed", "findings"]},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "status": {"enum": ["passed", "failed", "not_run", "blocked"]},
+        "summary": {"type": "string", "maxLength": 1000}
+      }
+    }
+  }
+}

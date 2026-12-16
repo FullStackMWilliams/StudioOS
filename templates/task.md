@@ -9,8 +9,8 @@
 ## Ownership and review
 
 - **Primary owner:** One named task owner.
-- **Implementer:** Codex.
-- **Intended independent reviewer:** Grok, subject to availability and explicit user authorization for the specific information shared with that reviewer.
+- **Implementer:** [Person, agent, or tool assigned for this task; optional]
+- **Intended independent reviewer:** [Person or available reviewer; optional]
 - **Status:** Proposed | In progress | Ready for review | Approved | Complete | Blocked
 
 ## Context and external sharing

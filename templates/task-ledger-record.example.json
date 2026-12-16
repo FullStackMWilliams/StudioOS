@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-EXAMPLE-001",
+  "milestone": "Milestone 2",
+  "title": "Illustrative task ledger record",
+  "status": "proposed",
+  "owner": "agent-example",
+  "context_refs": ["README.md", "docs/token-efficiency.md#measurement-protocol"],
+  "completed_work": [],
+  "acceptance_criteria": ["Example validates against the task-ledger schema"],
+  "files_in_scope": ["schemas/task-ledger.schema.json"],
+  "checks": [{"name": "schema validation", "status": "not_run"}],
+  "review_status": "pending",
+  "updated_at": "2026-12-16T12:00:00Z"
+}

@@ -4,7 +4,7 @@ These instructions apply to all agents and automated contributors in this reposi
 
 ## Mission and scope
 
-Studio OS is a reusable coordination and development system for games, mobile and web applications, and task automations. This repository contains Studio OS itself. Individual project source code belongs in that project's own repository. Individual project documentation belongs in the appropriate Notion project area.
+Studio OS is a reusable coordination and development system for games, mobile and web applications, and task automations. This repository contains Studio OS itself. Individual project source code belongs in that project's own repository. Keep project documentation and task records in that project's appropriate local or authorized shared location.
 
 ## Authority and decision boundaries
 
@@ -78,12 +78,12 @@ For individual projects, use only that project's assigned repository, workspace,
 
 ## Documentation
 
-- Notion is the primary documentation hub and master task tracker.
-- The Studio OS Notion teamspace is for Studio OS system documentation.
-- The user's project teamspace contains documentation for individual projects.
-- This repository contains developer-facing documentation and version-controlled implementation artifacts.
+- Use repository files, Markdown, and Git as the default documentation workflow. It must remain usable without external accounts or connected integrations.
+- Notion, Confluence, Jira, Slack, and GitHub services are optional integrations. Keep provider-specific behavior behind optional adapters; do not make an external provider a prerequisite for core workflows.
+- Local Markdown tasks and the local task/usage ledgers remain available independently of external task-management services.
+- This repository contains Studio OS developer documentation and version-controlled implementation artifacts. Individual project documentation belongs in that project's appropriate local or authorized shared location.
 - Keep README and setup instructions accurate.
-- Link related Notion and GitHub documents; avoid competing duplicate sources.
+- When an optional documentation provider is used, link related documents and avoid competing duplicate sources. Do not imply that synchronization is available unless its adapter is implemented, configured, and verified.
 - Record important decisions and update documentation when approved behavior changes.
 
 ## Completion report

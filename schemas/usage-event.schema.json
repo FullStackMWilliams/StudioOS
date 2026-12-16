@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio-os.example/schemas/usage-event.schema.json",
+  "title": "Studio OS provider-neutral usage event",
+  "description": "A privacy-minimized usage record. Store as one JSON object per line in a user-local ledger; never store prompts or source contents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "task_id",
+    "occurred_at",
+    "provider",
+    "model",
+    "phase",
+    "token_usage",
+    "telemetry_source",
+    "result",
+    "tool_calls",
+    "retries"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "provider": {"type": "string", "minLength": 1, "maxLength": 120},
+    "model": {"type": "string", "minLength": 1, "maxLength": 160},
+    "phase": {"enum": ["planning", "implementation", "research", "review", "testing", "other"]},
+    "token_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "input", "output"],
+      "properties": {
+        "total": {"type": ["integer", "null"], "minimum": 0},
+        "input": {"type": ["integer", "null"], "minimum": 0},
+        "output": {"type": ["integer", "null"], "minimum": 0},
+        "cached_input": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "telemetry_source": {"enum": ["provider_reported", "locally_counted", "estimated", "unavailable"]},
+    "cost": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["amount", "currency", "source"],
+      "properties": {
+        "amount": {"type": ["number", "null"], "minimum": 0},
+        "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+        "source": {"enum": ["provider_reported", "calculated_from_published_rate", "unavailable"]}
+      }
+    },
+    "result": {"enum": ["completed", "failed", "cancelled", "blocked"]},
+    "tool_calls": {"type": "integer", "minimum": 0},
+    "retries": {"type": "integer", "minimum": 0},
+    "context_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "quality_checks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/quality_check"}
+    }
+  },
+  "$defs": {
+    "quality_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "status": {"enum": ["passed", "failed", "not_run", "not_applicable"]}
+      }
+    }
+  }
+}
